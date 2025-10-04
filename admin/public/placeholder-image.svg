@@ -1,0 +1,8 @@
+<!-- Placeholder SVG for missing product images -->
+<svg width="150" height="150" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="150" height="150" fill="#F3F4F6"/>
+  <path d="M50 60H100V90H50V60Z" stroke="#9CA3AF" stroke-width="2" fill="none"/>
+  <circle cx="65" cy="70" r="3" fill="#9CA3AF"/>
+  <path d="M85 85L95 75L100 80V90H50V85L60 75L70 85H85Z" fill="#9CA3AF"/>
+  <text x="75" y="110" text-anchor="middle" fill="#6B7280" font-family="Arial" font-size="12">No Image</text>
+</svg>

@@ -1,0 +1,50 @@
+/* Leaflet Map Styles for Order Tracking */
+
+/* Shipper marker styling */
+.leaflet-marker-icon.shipper-marker {
+  filter: hue-rotate(120deg) brightness(1.2);
+}
+
+/* Delivery marker styling */
+.leaflet-marker-icon.delivery-marker {
+  filter: hue-rotate(0deg) brightness(1.0);
+}
+
+/* Custom popup styling */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content {
+  margin: 8px 12px;
+  line-height: 1.4;
+}
+
+/* Map container styling */
+.leaflet-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Attribution styling */
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+}
+
+/* Zoom control styling */
+.leaflet-control-zoom {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.leaflet-control-zoom a {
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.leaflet-control-zoom a:hover {
+  color: #1f2937;
+  background-color: #f9fafb;
+}

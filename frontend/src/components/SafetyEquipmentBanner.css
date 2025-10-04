@@ -1,0 +1,514 @@
+/* Safety Equipment Banner - E-commerce Vietnam Style */
+.banner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.safety-banner-popup {
+  position: relative;
+  width: 480px;
+  max-width: 90vw;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+  border-radius: 20px;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  animation: popupIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 25px;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popupIn {
+  from {
+    transform: scale(0.8) translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Top labels */
+.top-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.deal-label {
+  background: linear-gradient(45deg, #ef4444, #f97316);
+  color: white;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  animation: pulse 2s infinite;
+}
+
+.safety-badge {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Main title */
+.main-title {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.main-title h1 {
+  font-size: 32px;
+  font-weight: 900;
+  color: white;
+  margin: 0;
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.main-title h2 {
+  font-size: 36px;
+  font-weight: 900;
+  background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 5px 0 0 0;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  letter-spacing: 2px;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+.title-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 60px;
+  background: radial-gradient(ellipse, rgba(251, 191, 36, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Product showcase */
+.product-showcase {
+  position: relative;
+  margin: 25px 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.product-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  animation: floatUp 2s ease-in-out infinite alternate;
+}
+
+.product-item:nth-child(2n) {
+  animation-delay: 0.5s;
+}
+
+.product-item:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+.product-item:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.product-icon {
+  font-size: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.product-item span {
+  font-size: 11px;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-3px); }
+}
+
+.shield-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 0.6;
+  animation: shieldPulse 4s ease-in-out infinite;
+}
+
+@keyframes shieldPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.6; }
+}
+
+/* Offer stickers */
+.offer-stickers {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0 20px 0;
+  flex-wrap: wrap;
+}
+
+.sticker {
+  position: relative;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: rotate(-2deg);
+  transition: all 0.3s ease;
+  animation: stickerBounce 3s ease-in-out infinite;
+}
+
+.sticker:nth-child(2) {
+  transform: rotate(1deg);
+  animation-delay: 0.5s;
+}
+
+.sticker:nth-child(3) {
+  transform: rotate(-1deg);
+  animation-delay: 1s;
+}
+
+.sticker:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.buy-one-get-one {
+  background: linear-gradient(45deg, #10b981, #059669);
+}
+
+.discount {
+  background: linear-gradient(45deg, #ef4444, #dc2626);
+}
+
+.fast-delivery {
+  background: linear-gradient(45deg, #f59e0b, #d97706);
+}
+
+.sticker-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sticker-main {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sticker-sub {
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+@keyframes stickerBounce {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(-2deg) translateY(-2px); }
+}
+
+/* CTA Button */
+.cta-button {
+  position: relative;
+  background: linear-gradient(45deg, #ef4444, #dc2626, #b91c1c);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 18px;
+  font-weight: 900;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 
+    0 8px 25px rgba(239, 68, 68, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  animation: ctaPulse 2s ease-in-out infinite;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 35px rgba(239, 68, 68, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+.cta-text {
+  position: relative;
+  z-index: 2;
+}
+
+.cta-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: ctaGlow 3s infinite;
+}
+
+.cta-arrow {
+  transition: transform 0.3s ease;
+}
+
+.cta-button:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+@keyframes ctaPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes ctaGlow {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+
+/* Decorative elements */
+.decorative-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 16px;
+  animation: sparkleFloat 4s ease-in-out infinite;
+}
+
+.sparkle-1 {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.sparkle-2 {
+  top: 30%;
+  right: 15%;
+  animation-delay: 1s;
+}
+
+.sparkle-3 {
+  bottom: 25%;
+  left: 15%;
+  animation-delay: 2s;
+}
+
+.safety-icon {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0.7;
+  animation: safetyFloat 5s ease-in-out infinite;
+}
+
+.safety-icon-1 {
+  top: 15%;
+  right: 10%;
+  animation-delay: 0.5s;
+}
+
+.safety-icon-2 {
+  bottom: 20%;
+  right: 12%;
+  animation-delay: 2.5s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateY(-10px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes safetyFloat {
+  0%, 100% { 
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+  50% { 
+    transform: translateY(-5px) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .safety-banner-popup {
+    width: 350px;
+    padding: 20px;
+  }
+  
+  .main-title h1 {
+    font-size: 24px;
+  }
+  
+  .main-title h2 {
+    font-size: 28px;
+  }
+  
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .offer-stickers {
+    gap: 8px;
+  }
+  
+  .sticker {
+    padding: 6px 12px;
+  }
+  
+  .sticker-main {
+    font-size: 10px;
+  }
+  
+  .sticker-sub {
+    font-size: 12px;
+  }
+  
+  .cta-button {
+    padding: 12px 30px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .safety-banner-popup {
+    width: 320px;
+    padding: 15px;
+  }
+  
+  .main-title h1 {
+    font-size: 20px;
+  }
+  
+  .main-title h2 {
+    font-size: 24px;
+  }
+  
+  .top-label {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
